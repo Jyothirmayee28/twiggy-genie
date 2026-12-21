@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+dataset.zip
+node_modules/
+dist/
+*.db
+.pytest_cache/
