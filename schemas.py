@@ -29,3 +29,16 @@ class EvalTokenRequest(BaseModel):
         "Hyderabad", "Chennai", "Pune"
     ]
     budget: int = Field(default=500, gt=0)
+
+class AddToCartRequest(BaseModel):
+    dish_id: str = Field(min_length=1)
+    quantity: int = Field(default=1, ge=1, le=100)
+
+class UpdateCartRequest(BaseModel):
+    dish_id: str = Field(min_length=1)
+    quantity: int = Field(ge=0, le=100)
+
+class PlaceOrderRequest(BaseModel):
+    confirmation_id: str = Field(min_length=1)
+    confirmed: bool = False
+    extra_confirmed: bool = False
